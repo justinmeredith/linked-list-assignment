@@ -28,6 +28,20 @@ void LinkedList::insert_at_head(int value) {
     head = new_node;
 }
 
+// Searches for a requested value in the list and returns true if found and false otherwise
+bool LinkedList::search(int value) const {
+    Node* current_node = head;
+    while (current_node != nullptr) {
+        Node* next_node = current_node->get_next_node();
+        if (current_node->get_data_stored() == value) {
+            return true;
+        }
+        current_node = next_node;
+    }
+    return false;
+}
+
+// Prints the contents of the list starting at the head
 void LinkedList::print() const {
     Node* current_node = head;
     cout << "Your list's contents: ";

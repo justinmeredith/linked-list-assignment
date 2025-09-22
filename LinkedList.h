@@ -14,7 +14,7 @@ class LinkedList {
         // Inserts a new value at the end of the list
         void insert_at_tail(int value);
         // Returns true if a specified value exists in the list
-        bool search(int value);
+        bool search(int value) const;
         // Prints all of the elements in the list
         void print() const;
     private:
