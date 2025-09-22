@@ -38,6 +38,7 @@ int main() {
         user_selection = checkForValidIntInput();
 
         if (user_selection == 0) {
+            
             cout << "Closing application." << endl;
             cout << divider;
             break;
