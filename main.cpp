@@ -11,9 +11,10 @@ int main() {
     while (true) {
         cout << endl << "- ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - " << endl << endl;
         cout << "Please choose one of the following menu options:" << endl;
-        cout << "1) Insert" << endl;
-        cout << "2) Search" << endl;
-        cout << "3) Print" << endl;
+        cout << "1) Insert at the beginning of the list" << endl;
+        cout << "2) Insert at the end of the list" << endl;
+        cout << "3) Search" << endl;
+        cout << "4) Print" << endl;
         cout << "0) Exit" << endl << endl;
         cout << "Your Selection: ";
 
@@ -25,10 +26,17 @@ int main() {
         } else if (user_selection == 1) {
             // Allows the user to insert an integer value at the head of the list
             int user_input;
-            cout << "Type the value you want to insert: ";
+            cout << "Type the value you want to insert at the beginning of the list: ";
             cin >> user_input;
             user_list.insert_at_head(user_input);
         } else if (user_selection == 2) {
+            // Allows the user to insert an integer value at the tail of the list
+            int user_input;
+            cout << "Type the value you want to insert at the end of the list: ";
+            cin >> user_input;
+            user_list.insert_at_tail(user_input);
+        } else if (user_selection == 3) {
+            // Searches for a user's chosen value and prints if it was found or not found in the list
             int user_input;
             bool search_results;
             cout << "Type the value you want to search for: ";
@@ -39,7 +47,7 @@ int main() {
             } else {
                 cout << user_input << " was not found in your list." << endl;
             }
-        } else if (user_selection == 3) {
+        } else if (user_selection == 4) {
             // Prints the user's list
             user_list.print();
         } else {
