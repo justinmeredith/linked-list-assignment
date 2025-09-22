@@ -1,15 +1,32 @@
 #include<iostream>
+#include<string>
 #include "LinkedList.cpp"
 using namespace std;
 
+int checkForValidIntInput() {
+    int user_input;
+    while (true) {
+        if (cin >> user_input) {
+            cout << endl;
+            return user_input;
+        } else {
+            cout << endl << "Invalid input. Please enter an integer only: ";
+            // Empties the input up to a million characters before trying again
+            cin.clear();
+            cin.ignore(100000000, '\n');
+        }
+    }
+}
+
 int main() {
 
+    string divider = "\n- ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ -\n\n";
     int user_selection;
     LinkedList user_list;
 
     // Main loop
     while (true) {
-        cout << endl << "- ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - " << endl << endl;
+        cout << divider;
         cout << "Please choose one of the following menu options:" << endl;
         cout << "1) Insert at the beginning of the list" << endl;
         cout << "2) Insert at the end of the list" << endl;
@@ -18,29 +35,27 @@ int main() {
         cout << "0) Exit" << endl << endl;
         cout << "Your Selection: ";
 
-        cin >> user_selection;
+        user_selection = checkForValidIntInput();
 
         if (user_selection == 0) {
             cout << "Closing application." << endl;
+            cout << divider;
             break;
         } else if (user_selection == 1) {
             // Allows the user to insert an integer value at the head of the list
-            int user_input;
             cout << "Type the value you want to insert at the beginning of the list: ";
-            cin >> user_input;
+            int user_input = checkForValidIntInput();
             user_list.insert_at_head(user_input);
         } else if (user_selection == 2) {
             // Allows the user to insert an integer value at the tail of the list
-            int user_input;
             cout << "Type the value you want to insert at the end of the list: ";
-            cin >> user_input;
+            int user_input = checkForValidIntInput();
             user_list.insert_at_tail(user_input);
         } else if (user_selection == 3) {
             // Searches for a user's chosen value and prints if it was found or not found in the list
-            int user_input;
             bool search_results;
             cout << "Type the value you want to search for: ";
-            cin >> user_input;
+            int user_input = checkForValidIntInput();
             search_results = user_list.search(user_input);
             if (search_results == true) {
                 cout << user_input << " was found in your list." << endl;
